@@ -63,3 +63,17 @@ def login_user(request):
 # Create a `add_review` view to submit a review
 # def add_review(request):
 # ...
+
+from django.contrib.auth import logout
+
+def logout_request(request):
+    if request.user.is_authenticated:
+        username = request.user.username
+        logout(request)
+        return JsonResponse({
+            "userName": username,
+            "status": "Logged out"
+        })
+    return JsonResponse({
+        "status": "Not authenticated"
+    }, status=401)
