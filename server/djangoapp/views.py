@@ -77,3 +77,21 @@ def logout_request(request):
     return JsonResponse({
         "status": "Not authenticated"
     }, status=401)
+
+from .restapis import get_request
+import requests
+
+def get_dealer_reviews(request, dealer_id):
+    try:
+        reviews = get_request(
+            f"/fetchReviews/dealer/{dealer_id}"
+        )
+        return JsonResponse({
+            "status": 200,
+            "reviews": reviews
+        })
+    except requests.RequestException:
+        return JsonResponse({
+            "status": 502,
+            "error": "Unable to fetch dealer reviews"
+        }, status=502)

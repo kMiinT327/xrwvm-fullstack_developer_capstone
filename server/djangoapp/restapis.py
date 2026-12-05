@@ -20,3 +20,11 @@ sentiment_analyzer_url = os.getenv(
 
 # def post_review(data_dict):
 # Add code for posting review
+
+import requests
+
+def get_request(endpoint, **kwargs):
+    url = backend_url.rstrip("/") + "/" + endpoint.lstrip("/")
+    response = requests.get(url, params=kwargs, timeout=15)
+    response.raise_for_status()
+    return response.json()
