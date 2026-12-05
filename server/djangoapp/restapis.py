@@ -28,3 +28,10 @@ def get_request(endpoint, **kwargs):
     response = requests.get(url, params=kwargs, timeout=15)
     response.raise_for_status()
     return response.json()
+
+def post_review(data_dict):
+    url = backend_url.rstrip("/") + "/insert_review"
+    response = requests.post(url, json=data_dict, timeout=15)
+    response.raise_for_status()
+    return response.json()
+

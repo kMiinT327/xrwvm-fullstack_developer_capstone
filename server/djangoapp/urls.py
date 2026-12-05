@@ -13,3 +13,11 @@ urlpatterns = [
     path('get_dealer_details/<int:dealer_id>', views.get_dealer_details, name='get_dealer_details'),
     path('get_dealers/<str:state>', views.get_dealerships_by_state, name='get_dealerships_by_state'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+urlpatterns += [
+    path('get_cars', views.get_cars, name='get_cars'),
+]
+
+urlpatterns += [
+    path('add_review', views.add_review, name='add_review'),
+]

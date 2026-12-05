@@ -134,3 +134,40 @@ def get_dealerships_by_state(request, state):
             "status": 502,
             "error": "Unable to fetch dealerships by state"
         }, status=502)
+
+from .models import CarMake, CarModel
+
+def get_cars(request):
+    cars = []
+
+    for car in CarModel.objects.select_related("car_make").all():
+        cars.append({
+            "id": car.id,
+            "CarMake": car.car_make.name,
+            "CarModel": car.name,
+            "CarType": car.type,
+            "CarYear": car.year
+        })
+
+    return JsonResponse({
+        "status": 200,
+        "CarModels": cars
+    })
+
+from .restapis import post_review
+
+def add_review(request):
+    if request.method != "POST":
+        return JsonResponse({"status": 405}, status=405)
+
+    if not request.user.is_authenticated:
+        return JsonResponse({"status": 401}, status=401)
+
+    try:
+        data = json.loads(request.body)
+        data["name"] = request.user.get_full_name() or request.user.username
+        result = post_review(data)
+        return JsonResponse({"status": 200, "review": result})
+    except (ValueError, requests.RequestException):
+        return JsonResponse({"status": 400}, status=400)
+
