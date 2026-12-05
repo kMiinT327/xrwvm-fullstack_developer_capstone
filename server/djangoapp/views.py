@@ -121,3 +121,16 @@ def get_dealer_details(request, dealer_id):
             "status": 502,
             "error": "Unable to fetch dealer details"
         }, status=502)
+
+def get_dealerships_by_state(request, state):
+    try:
+        dealerships = get_request(f"/fetchDealers/{state}")
+        return JsonResponse({
+            "status": 200,
+            "dealers": dealerships
+        })
+    except requests.RequestException:
+        return JsonResponse({
+            "status": 502,
+            "error": "Unable to fetch dealerships by state"
+        }, status=502)
