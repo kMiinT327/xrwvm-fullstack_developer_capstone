@@ -95,3 +95,16 @@ def get_dealer_reviews(request, dealer_id):
             "status": 502,
             "error": "Unable to fetch dealer reviews"
         }, status=502)
+
+def get_dealerships(request):
+    try:
+        dealerships = get_request("/fetchDealers")
+        return JsonResponse({
+            "status": 200,
+            "dealers": dealerships
+        })
+    except requests.RequestException:
+        return JsonResponse({
+            "status": 502,
+            "error": "Unable to fetch dealerships"
+        }, status=502)
